@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Abdul Marouf | Full-Stack Software Developer</title>
-    <meta name="description" content="Full-stack developer in London, Ontario. Explore Abdul Marouf’s e-commerce, real-time and API projects, view his résumé or get in touch." />
+    <meta name="description" content="Abdul Marouf is a full-stack developer in London, Ontario. Explore his real-time chat app, helpdesk software, travel advisory tool, and e-commerce projects." />
     <meta property="og:title" content="Abdul Marouf | Full-Stack Software Developer" />
     <meta property="og:description" content="Web applications and APIs built with C#, TypeScript, React and Node.js." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://abdulfattah0.github.io/Portfolio/images/workstation.webp" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/main.css?v=2" />
+    <link rel="stylesheet" href="css/main.css?v=3" />
     <script>
       try {
         if (localStorage.getItem("theme") === "dark") {
@@ -41,6 +41,8 @@
         <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.3 8.4v10h3.2v-10Zm1.6-5.1a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7Zm4 5.1v10h3.2v-5c0-1.4.4-2.5 1.9-2.5s1.7 1.3 1.7 2.6v4.9h3.1V14c0-2.9-.7-4.9-3.8-4.9-1.5 0-2.5.8-3 1.7V9.4Z"/>
       </symbol>
       <symbol id="instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5.6" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" stroke-width="2.2"/><circle cx="18" cy="6" r="1.35" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Zm0 3h6m-4 2h2M12 17v-6m-2-2 2 2 2-2"/></symbol>
+      <symbol id="drawing" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1Zm8-11 3 3"/></symbol>
       <symbol id="store" viewBox="0 0 24 24"><path d="M4 9v12h16V9M2 9l2-6h16l2 6a3.33 3.33 0 0 1-6.66 0 3.34 3.34 0 0 1-6.68 0A3.33 3.33 0 0 1 2 9Zm6.66 0L9.5 3m5 0 .84 6M9 21v-6h6v6"/></symbol>
       <symbol id="headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6c0 3-2 5-5 5h-4M3 12h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h3"/></symbol>
       <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-6 2 2-6a9 9 0 1 1 17-4Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.6"/></symbol>
@@ -78,7 +80,7 @@
           <div class="intro-copy">
             <p class="greeting"><svg aria-hidden="true"><use href="#terminal"/></svg>Hi, I’m Abdul Marouf</p>
             <h1 id="title">Full-stack<br />developer<span>.</span></h1>
-            <p class="summary">I build online stores, real-time web apps, and the APIs behind them with C#, TypeScript, and React.</p>
+            <p class="summary">I build web apps and APIs for real-time chat, IT support, travel planning, and e-commerce.</p>
             <div class="actions">
               <a class="button primary" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
               <a class="button" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
@@ -105,23 +107,18 @@
               View GitHub <svg aria-hidden="true"><use href="#up-right"/></svg>
             </a>
           </div>
-          <article class="spotlight">
-            <a class="storefront" href="https://www.purelightting.com/" target="_blank" rel="noopener" aria-label="Visit the PureLighting storefront">
-              <img src="images/purelighting.webp" width="1440" height="900" loading="lazy" alt="PureLighting storefront featuring pendant lamps" />
-            </a>
-            <div>
-              <h3>PureLighting</h3>
-              <p>I built and deployed this online store and its product dashboard. To speed up the storefront, I moved product photos out of MongoDB and used Cloudflare Workers to serve optimized WebP images from R2.</p>
-              <ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Cloudflare</li></ul>
-              <a href="https://www.purelightting.com/" class="text-link" target="_blank" rel="noopener">Visit live site <svg aria-hidden="true"><use href="#up-right"/></svg></a>
-            </div>
-          </article>
           <div class="project-grid">
             <article class="project">
-              <svg class="project-icon" aria-hidden="true"><use href="#store"/></svg>
-              <h3><a href="https://github.com/AbdulFattah0/fitness-equipment-store" target="_blank" rel="noopener">Fitness Equipment Store <svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
-              <p>Shoppers can browse by brand, find a branch, and track past orders. I built the cart and checkout around a .NET API with JWT authentication.</p>
-              <ul class="stack"><li>ASP.NET Core</li><li>Vue 3</li><li>EF Core</li><li>Azure SQL</li></ul>
+              <svg class="project-icon" aria-hidden="true"><use href="#chat"/></svg>
+              <h3><a href="https://github.com/AbdulFattah0/ConnectChat" target="_blank" rel="noopener">ConnectChat <svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+              <p>A real-time chat app with multiple rooms. People can see who’s typing and edit or delete their last message without refreshing the page.</p>
+              <ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>Socket.IO</li></ul>
+            </article>
+            <article class="project">
+              <svg class="project-icon" aria-hidden="true"><use href="#bulb"/></svg>
+              <h3><a href="https://www.purelightting.com/" target="_blank" rel="noopener">PureLighting <span class="live-link">Live site <svg aria-hidden="true"><use href="#up-right"/></svg></span></a></h3>
+              <p>I built and deployed the store and its product dashboard. To speed up page loads, I moved product images out of MongoDB and served WebP versions through Cloudflare.</p>
+              <ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Cloudflare R2</li></ul>
             </article>
             <article class="project">
               <svg class="project-icon" aria-hidden="true"><use href="#headset"/></svg>
@@ -130,20 +127,26 @@
               <ul class="stack"><li>C#</li><li>ASP.NET Core</li><li>SQL Server</li><li>Swagger</li></ul>
             </article>
             <article class="project">
-              <svg class="project-icon" aria-hidden="true"><use href="#chat"/></svg>
-              <h3><a href="https://github.com/AbdulFattah0/ConnectChat" target="_blank" rel="noopener">ConnectChat <svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
-              <p>A real-time chat app with multiple rooms. Typing indicators, edits, and message deletions appear for everyone in the room as they happen.</p>
-              <ul class="stack"><li>React</li><li>Node.js</li><li>Express</li><li>Socket.IO</li></ul>
-            </article>
-            <article class="project">
               <svg class="project-icon" aria-hidden="true"><use href="#globe"/></svg>
               <h3><a href="https://github.com/AbdulFattah0/TravelAlertExplorer" target="_blank" rel="noopener">Travel Alert Explorer <svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
               <p>Travelers can search country advisories and save destinations. An Express API handles updates to the alerts stored in MongoDB.</p>
               <ul class="stack"><li>React</li><li>Express</li><li>MongoDB</li><li>Material UI</li></ul>
             </article>
+            <article class="project">
+              <svg class="project-icon" aria-hidden="true"><use href="#drawing"/></svg>
+              <h3><a href="https://github.com/AbdulFattah0/collaborative-drawing-mediator" target="_blank" rel="noopener">Collaborative Drawing App <svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+              <p>A C# console simulation where two users draw shapes on a shared canvas. A mediator coordinates their commands and notifies both users when the canvas changes.</p>
+              <ul class="stack"><li>C#</li><li>.NET</li><li>Mediator</li><li>Observer</li><li>Memento</li></ul>
+            </article>
+            <article class="project">
+              <svg class="project-icon" aria-hidden="true"><use href="#store"/></svg>
+              <h3><a href="https://github.com/AbdulFattah0/fitness-equipment-store" target="_blank" rel="noopener">Fitness Equipment Store <svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+              <p>Shoppers can browse by brand, find a branch, and track past orders. I built the cart and checkout around a .NET API with JWT authentication.</p>
+              <ul class="stack"><li>ASP.NET Core</li><li>Vue 3</li><li>EF Core</li><li>Azure SQL</li></ul>
+            </article>
           </div>
           <details class="archive">
-            <summary>More projects <span>14</span></summary>
+            <summary>More projects <span>13</span></summary>
             <div class="filters" role="group" aria-label="Filter more projects by language" hidden>
               <button type="button" aria-pressed="true">All</button>
               <button type="button" aria-pressed="false">C#</button>
@@ -163,13 +166,6 @@
                 <a href="https://github.com/AbdulFattah0/coffee-shop-pos-design-patterns" target="_blank" rel="noopener">
                   <span>C#</span>
                   <div>Coffee Shop POS Simulator<small>Design patterns</small></div>
-                  <svg aria-hidden="true"><use href="#up-right"/></svg>
-                </a>
-              </li>
-              <li data-language="C#">
-                <a href="https://github.com/AbdulFattah0/collaborative-drawing-mediator" target="_blank" rel="noopener">
-                  <span>C#</span>
-                  <div>Collaborative Drawing App<small>Mediator, observer and memento</small></div>
                   <svg aria-hidden="true"><use href="#up-right"/></svg>
                 </a>
               </li>
@@ -259,8 +255,9 @@
         <div class="container split">
           <h2>About me</h2>
           <div class="bio">
-            <p>I’m Abdul, a software developer in London, Ontario. I like working across the stack, from designing the database to deciding what shoppers see when they open their order history.</p>
-            <p>I’ve worked with products on the shelf and online. At PepsiCo, I tracked inventory across stores and resolved stock discrepancies. At Dollarama, I trained staff on inventory and customer service. For PureLighting, I built the dashboard for managing the online catalog.</p>
+            <p>I’m Abdul Marouf, a full-stack developer in London, Ontario. I build interfaces with React and Vue, write APIs with ASP.NET Core and Node.js, and design the databases behind them.</p>
+            <p>I’m especially interested in what happens when two people use the same app at once. In ConnectChat, I used Socket.IO so that when someone fixes a typo, everyone in the room sees the edit. In my C# drawing simulator, I saved snapshots of a shared canvas so either user could undo or redo a change.</p>
+            <p>For my helpdesk system, I started with an existing SQL Server database. I used Entity Framework Core to map its tables to C# classes, then built an API and a web interface so support staff could look up employees, log calls, and run reports.</p>
             <div class="education">
               <h3>Fanshawe College</h3>
               <p>Advanced Diploma in Computer Programming &amp; Analysis</p>
