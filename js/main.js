@@ -1,268 +1,128 @@
-// ===== 1. Variables & Selectors =====
-// Header elements
-const header = document.getElementById("header");
-const hamburger = document.querySelector(".hamburger");
-const navLinks = document.querySelector(".nav-links");
-const navItems = document.querySelectorAll(".nav-links li a");
+const header = document.querySelector("header");
+const menu = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#navigation");
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map((link) => document.querySelector(link.hash));
 
-// Typed text element
-const typedTextElement = document.querySelector(".typed-text");
-const textArray = ["Software Developer"];
-let textIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typingDelay = 200;
+function setMenuOpen(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("open", open);
+}
 
-// Sections for scroll animations
-const sections = document.querySelectorAll("section");
-
-// Project filtering (Additional Projects grid only — Featured always shows)
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projectItems = document.querySelectorAll(".compact-item");
-
-// Contact form
-const contactForm = document.getElementById("contactForm");
-
-// Back to top button
-const backToTopBtn = document.querySelector(".back-to-top");
-
-// ===== 2. Event Listeners =====
-document.addEventListener("DOMContentLoaded", function () {
-  // Initialize typing animation
-  if (typedTextElement) typeWriter();
-
-  // Add animation classes to sections
-  addAnimationClasses();
+menu.hidden = false;
+header.classList.add("enhanced");
+menu.addEventListener("click", () => {
+  const open = !nav.classList.contains("open");
+  setMenuOpen(open);
+  if (open) links[0].focus();
 });
 
-window.addEventListener("scroll", function () {
-  // Header scroll effect
-  toggleHeaderClass();
-
-  // Reveal elements on scroll
-  revealOnScroll();
-
-  // Toggle back to top button
-  toggleBackToTopButton();
+document.addEventListener("click", (event) => {
+  if (nav.classList.contains("open") && !menu.contains(event.target)) setMenuOpen(false);
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    setMenuOpen(false);
+    menu.focus();
+  }
+});
+header.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+});
+matchMedia("(max-width: 52rem)").addEventListener("change", () => setMenuOpen(false));
 
-window.addEventListener("resize", function () {
-  // Close mobile menu on resize
-  if (window.innerWidth > 768 && navLinks.classList.contains("active")) {
-    navLinks.classList.remove("active");
-    hamburger.classList.remove("active");
+// Keep the current link in sync with scrolling, deep links and the short last section.
+let currentLink = nav.querySelector("[aria-current]");
+function syncNavigation() {
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const threshold = header.offsetHeight + window.innerHeight * 0.2;
+  let index = sections.length - 1;
+  while (!atEnd && index > 0 && sections[index].getBoundingClientRect().top > threshold) {
+    index--;
+  }
+  if (currentLink === links[index]) return;
+  currentLink.removeAttribute("aria-current");
+  currentLink = links[index];
+  currentLink.setAttribute("aria-current", "location");
+}
+
+window.addEventListener("scroll", syncNavigation, { passive: true });
+window.addEventListener("resize", syncNavigation);
+syncNavigation();
+
+const theme = document.querySelector(".theme-toggle");
+const root = document.documentElement;
+theme.hidden = false;
+theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+theme.addEventListener("click", () => {
+  const dark = root.dataset.theme !== "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  theme.setAttribute("aria-pressed", String(dark));
+  try {
+    localStorage.setItem("theme", root.dataset.theme);
+  } catch {
+    // The toggle still works when the browser blocks storage.
   }
 });
 
-// ===== 3. Header & Navigation =====
-// Toggle header class on scroll
-function toggleHeaderClass() {
-  if (window.scrollY > 50) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
+const filters = document.querySelector(".filters");
+const projects = document.querySelectorAll(".project-list li");
+const filterStatus = document.querySelector("#filter-status");
+filters.hidden = false;
+filters.addEventListener("click", (event) => {
+  const selected = event.target.closest("button");
+  if (!selected) return;
+
+  for (const button of filters.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === selected));
   }
-}
-
-// Mobile menu toggle
-if (hamburger) {
-  hamburger.addEventListener("click", function () {
-    hamburger.classList.toggle("active");
-    navLinks.classList.toggle("active");
-  });
-}
-
-// Close mobile menu when clicking on a nav link
-navItems.forEach((item) => {
-  item.addEventListener("click", function () {
-    if (navLinks.classList.contains("active")) {
-      navLinks.classList.remove("active");
-      hamburger.classList.remove("active");
-    }
-
-    // Remove active class from all nav items
-    navItems.forEach((navItem) => navItem.classList.remove("active"));
-
-    // Add active class to clicked item
-    this.classList.add("active");
-  });
+  const language = selected.textContent.trim();
+  let count = 0;
+  for (const project of projects) {
+    project.hidden = language !== "All" && project.dataset.language !== language;
+    if (!project.hidden) count++;
+  }
+  filterStatus.textContent = `${count} projects shown`;
 });
 
-// Update active nav item on scroll
-window.addEventListener("scroll", function () {
-  let current = "";
+const form = document.querySelector("#contactForm");
+const statusMessage = document.querySelector("#form-status");
+const sendButton = form.querySelector("button");
 
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 100;
-    if (pageYOffset >= sectionTop) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navItems.forEach((item) => {
-    item.classList.remove("active");
-    if (item.getAttribute("href").substring(1) === current) {
-      item.classList.add("active");
-    }
-  });
+form.addEventListener("input", (event) => {
+  event.target.setCustomValidity("");
+  statusMessage.textContent = "";
 });
 
-// ===== 4. Typing Animation =====
-function typeWriter() {
-  if (!typedTextElement) return;
-
-  const currentText = textArray[textIndex];
-
-  if (isDeleting) {
-    typedTextElement.textContent = currentText.substring(0, charIndex - 1);
-    charIndex--;
-    typingDelay = 100; // Faster when deleting
-  } else {
-    typedTextElement.textContent = currentText.substring(0, charIndex + 1);
-    charIndex++;
-    typingDelay = 200; // Normal typing speed
-  }
-
-  if (!isDeleting && charIndex === currentText.length) {
-    isDeleting = true;
-    typingDelay = 1000; // Pause at end of word
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    textIndex = (textIndex + 1) % textArray.length;
-    typingDelay = 500; // Pause before typing next word
-  }
-
-  setTimeout(typeWriter, typingDelay);
-}
-
-// ===== 5. Scroll Animations =====
-// Add animation classes to elements
-function addAnimationClasses() {
-  // Hero section animations
-  const heroElements = document.querySelectorAll(
-    "#hero h1, #hero h2, #hero p, #hero .hero-buttons, #hero .social-icons",
-  );
-  heroElements.forEach((element, index) => {
-    element.classList.add("fade-in");
-    element.classList.add(`delay-${index + 1}`);
-  });
-
-  // About section animations
-  const aboutImg = document.querySelector(".about-img");
-  const aboutText = document.querySelector(".about-text");
-
-  if (aboutImg) aboutImg.classList.add("slide-in-left");
-  if (aboutText) aboutText.classList.add("slide-in-right");
-}
-
-// Reveal elements on scroll
-function revealOnScroll() {
-  const revealPoint = 150;
-
-  sections.forEach((section) => {
-    const sectionTop = section.getBoundingClientRect().top;
-
-    if (sectionTop < window.innerHeight - revealPoint) {
-      section.classList.add("fade-in");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sendButton.disabled) return;
+  for (const field of form.querySelectorAll("[required]")) {
+    if (!field.value.trim()) {
+      field.setCustomValidity("Please enter a value.");
+      field.reportValidity();
+      return;
     }
-  });
-}
+  }
 
-// ===== 6. Project Filtering =====
-// Filter Additional Projects by category
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", function () {
-    filterBtns.forEach((filterBtn) => filterBtn.classList.remove("active"));
-    this.classList.add("active");
-
-    const filterValue = this.getAttribute("data-filter");
-
-    projectItems.forEach((item) => {
-      if (
-        filterValue === "all" ||
-        item.getAttribute("data-category") === filterValue
-      ) {
-        item.style.display = "block";
-        setTimeout(() => {
-          item.style.opacity = "1";
-          item.style.transform = "scale(1)";
-        }, 200);
-      } else {
-        item.style.opacity = "0";
-        item.style.transform = "scale(0.8)";
-        setTimeout(() => {
-          item.style.display = "none";
-        }, 500);
-      }
+  sendButton.disabled = true;
+  statusMessage.textContent = "Sending…";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
     });
-  });
-});
-
-// ===== 7. Form Validation =====
-// Contact form validation
-if (contactForm) {
-  contactForm.addEventListener("submit", function (e) {
-    // No need to prevent default as we want the form to submit to Formspree
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    if (name === "" || email === "" || subject === "" || message === "") {
-      alert("Please fill in all fields");
-      e.preventDefault();
-      return false;
-    }
-
-    if (!isValidEmail(email)) {
-      alert("Please enter a valid email address");
-      e.preventDefault();
-      return false;
-    }
-  });
-}
-
-// Email validation function
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
-
-// ===== 8. Back to Top Button =====
-function toggleBackToTopButton() {
-  if (window.scrollY > 500) {
-    backToTopBtn.classList.add("active");
-  } else {
-    backToTopBtn.classList.remove("active");
+    if (!response.ok) throw new Error("Message submission failed");
+    form.reset();
+    statusMessage.textContent = "Thanks! Your message was sent.";
+  } catch {
+    statusMessage.textContent = "I couldn’t confirm delivery. Please try again or email me directly.";
+  } finally {
+    clearTimeout(timer);
+    sendButton.disabled = false;
   }
-}
-
-if (backToTopBtn) {
-  backToTopBtn.addEventListener("click", function (e) {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  });
-}
-
-// ===== 9. Utility Functions =====
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-
-    const targetId = this.getAttribute("href");
-    if (targetId === "#") return;
-
-    const targetElement = document.querySelector(targetId);
-    if (targetElement) {
-      window.scrollTo({
-        top: targetElement.offsetTop - 70,
-        behavior: "smooth",
-      });
-    }
-  });
 });
